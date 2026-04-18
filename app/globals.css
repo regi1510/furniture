@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0D0D12;
+  --color-champagne: #C9A84C;
+  --color-ivory: #FAF8F5;
+  --color-slate: #2A2A35;
+  --color-emerald: #10B981;
+  --color-blue: #3B82F6;
+  --color-rose: #F43F5E;
+  
+  /* New luxury deep colors */
+  --color-deep-blue: #06142E;
+  --color-pearl: #FAFAFA;
+
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  --font-drama: 'Georgia', serif;
+  --font-data: var(--font-data);
+}
+
+@layer utilities {
+  .clip-text {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .arch-shape {
+    border-radius: 999px 999px 16px 16px;
+  }
+  .glass-thick {
+    @apply bg-black/10 backdrop-blur-[40px] border border-white/20 shadow-[0_20px_50px_0_rgba(0,0,0,0.3)];
+    transform-style: preserve-3d;
+  }
+  .text-ghost {
+    text-shadow: 0 0 20px rgba(250, 248, 245, 0.5), 0 0 40px rgba(250, 248, 245, 0.2);
+  }
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .tz-10 { transform: translateZ(10px); }
+  .tz-20 { transform: translateZ(20px); }
+  .tz-30 { transform: translateZ(30px); }
+  .tz-40 { transform: translateZ(40px); }
+  .tz-50 { transform: translateZ(50px); }
+  .tz-80 { transform: translateZ(80px); }
+}
+
+html {
+  scroll-behavior: smooth;
+  cursor: none;
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
+  overflow-x: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar to exist just in case, though we rely on our custom depth widget */
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+.magnetic-wrap {
+  display: inline-block;
+}
+
+/* Animations */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+
+/* Shutter Blink Base */
+.shutter-blink {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+}
